@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fffbeb;
+  --foreground: #78350f;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* 阳光柔和主题样式 */
+.sunshine-bg {
+  @apply bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50;
+}
+
+/* 导航卡片样式 */
+.nav-card {
+  @apply bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 p-8 cursor-pointer border border-amber-100;
+  @apply hover:-translate-y-1 hover:border-amber-200;
+}
+
+.nav-card-title {
+  @apply text-2xl font-bold text-amber-800 mb-2;
+}
+
+.nav-card-desc {
+  @apply text-amber-600 text-sm;
+}
+
+/* 表格样式 */
+.results-table {
+  @apply w-full bg-white rounded-xl shadow-md overflow-hidden border border-amber-100;
+}
+
+.results-table thead {
+  @apply bg-amber-50;
+}
+
+.results-table th {
+  @apply px-6 py-4 text-left text-sm font-semibold text-amber-800;
+}
+
+.results-table td {
+  @apply px-6 py-4 text-sm text-amber-900 border-t border-amber-100;
+}
+
+.results-table tbody tr:nth-child(even) {
+  @apply bg-amber-50/30;
+}
+
+.results-table tbody tr:hover {
+  @apply bg-amber-50;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  @apply bg-amber-500 hover:bg-amber-600 text-white font-medium py-3 px-6 rounded-xl transition-colors duration-200 shadow-md;
+  @apply disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply bg-white hover:bg-amber-50 text-amber-700 font-medium py-3 px-6 rounded-xl transition-colors duration-200 shadow-md border border-amber-200;
+}
+
+/* 文件上传区域 */
+.upload-area {
+  @apply border-2 border-dashed border-amber-300 rounded-xl p-8 text-center bg-amber-50/50;
+  @apply hover:border-amber-400 hover:bg-amber-50 transition-colors duration-200;
+}
+
+/* 进度提示 */
+.progress-text {
+  @apply text-amber-700 text-sm mt-2;
+}
+
+/* 加载动画 */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  @apply inline-block w-5 h-5 border-2 border-amber-200 border-t-amber-600 rounded-full;
+  animation: spin 1s linear infinite;
+}
