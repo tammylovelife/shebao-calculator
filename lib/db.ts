@@ -17,7 +17,6 @@ export async function insertCities(cities: Omit<City, 'id'>[]): Promise<{ succes
 
     return { success: true, count: data?.length || 0 };
   } catch (error) {
-    console.error('插入城市数据失败:', error);
     return { success: false, error: error instanceof Error ? error.message : '未知错误' };
   }
 }
@@ -35,12 +34,10 @@ export async function getCityByCityAndYear(cityName: string, year: string): Prom
       .single();
 
     if (error) {
-      console.error('Supabase 错误:', JSON.stringify(error));
       throw new Error(error.message || JSON.stringify(error));
     }
     return data;
   } catch (error) {
-    console.error('查询城市数据失败:', error);
     return null;
   }
 }
@@ -58,7 +55,6 @@ export async function clearCities(): Promise<{ success: boolean; error?: string 
     if (error) throw error;
     return { success: true };
   } catch (error) {
-    console.error('清空城市数据失败:', error);
     return { success: false, error: error instanceof Error ? error.message : '未知错误' };
   }
 }
@@ -79,7 +75,6 @@ export async function insertSalaries(salaries: Omit<Salary, 'id'>[]): Promise<{ 
 
     return { success: true, count: data?.length || 0 };
   } catch (error) {
-    console.error('插入工资数据失败:', error);
     return { success: false, error: error instanceof Error ? error.message : '未知错误' };
   }
 }
@@ -97,7 +92,6 @@ export async function getSalariesByYear(year: string): Promise<Salary[]> {
     if (error) throw error;
     return data || [];
   } catch (error) {
-    console.error('查询工资数据失败:', error);
     return [];
   }
 }
@@ -114,7 +108,6 @@ export async function getAllSalaries(): Promise<Salary[]> {
     if (error) throw error;
     return data || [];
   } catch (error) {
-    console.error('查询工资数据失败:', error);
     return [];
   }
 }
@@ -132,7 +125,6 @@ export async function clearSalaries(): Promise<{ success: boolean; error?: strin
     if (error) throw error;
     return { success: true };
   } catch (error) {
-    console.error('清空工资数据失败:', error);
     return { success: false, error: error instanceof Error ? error.message : '未知错误' };
   }
 }
@@ -184,7 +176,6 @@ export async function insertResults(results: Omit<Result, 'id'>[]): Promise<{ su
 
     return { success: true, count: data?.length || 0 };
   } catch (error) {
-    console.error('插入结果数据失败:', error);
     return { success: false, error: error instanceof Error ? error.message : '未知错误' };
   }
 }
@@ -200,12 +191,10 @@ export async function getAllResults(): Promise<Result[]> {
       .order('employee_name', { ascending: true });
 
     if (error) {
-      console.error('Supabase 错误:', JSON.stringify(error));
       throw new Error(error.message || JSON.stringify(error));
     }
     return data || [];
   } catch (error) {
-    console.error('查询结果数据失败:', error);
     return [];
   }
 }
@@ -221,12 +210,10 @@ export async function clearResults(): Promise<{ success: boolean; error?: string
       .neq('id', 0);
 
     if (error) {
-      console.error('Supabase 错误:', JSON.stringify(error));
       throw new Error(error.message || JSON.stringify(error));
     }
     return { success: true };
   } catch (error) {
-    console.error('清空结果数据失败:', error);
     return { success: false, error: error instanceof Error ? error.message : '未知错误' };
   }
 }
@@ -243,7 +230,6 @@ export async function getResultsCount(): Promise<number> {
     if (error) throw error;
     return count || 0;
   } catch (error) {
-    console.error('获取结果数量失败:', error);
     return 0;
   }
 }

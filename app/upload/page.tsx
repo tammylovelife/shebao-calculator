@@ -15,6 +15,8 @@ import { parseCitiesExcel, parseSalariesExcel, isValidExcelFile } from '@/utils/
 export default function UploadPage() {
   const [citiesFile, setCitiesFile] = useState<File | null>(null);
   const [salariesFile, setSalariesFile] = useState<File | null>(null);
+  const [selectedYear, setSelectedYear] = useState('2024');
+  const [selectedCity, setSelectedCity] = useState('佛山');
   const [isOverwrite, setIsOverwrite] = useState(false);
   const [uploadStatus, setUploadStatus] = useState<{
     type: 'idle' | 'uploading' | 'calculating' | 'success' | 'error';
@@ -74,8 +76,8 @@ export default function UploadPage() {
   };
 
   const handleCalculate = async () => {
-    // 使用固定年份 2024
-    const currentYear = '2024';
+    // 使用用户选择的年份
+    const currentYear = selectedYear;
 
     setUploadStatus({ type: 'calculating', message: '正在计算...' });
 
@@ -86,7 +88,7 @@ export default function UploadPage() {
       }
 
       // 执行计算
-      const result = await calculateContributions(currentYear, '佛山');
+      const result = await calculateContributions(currentYear, selectedCity);
 
       if (!result.success || !result.results) {
         throw new Error(result.error || '计算失败');
@@ -201,6 +203,42 @@ export default function UploadPage() {
           {/* 计算区域 */}
           <div className="bg-white rounded-2xl shadow-md p-8 border border-amber-100">
             <h2 className="text-xl font-bold text-amber-800 mb-6">执行计算</h2>
+
+            {/* 年份选择 */}
+            <div className="mb-6">
+              <label className="block text-sm font-medium text-amber-700 mb-3">
+                选择计算年份
+              </label>
+              <select
+                value={selectedYear}
+                onChange={(e) => setSelectedYear(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-amber-200 text-amber-800 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+              >
+                <option value="2023">2023 年</option>
+                <option value="2024">2024 年</option>
+                <option value="2025">2025 年</option>
+                <option value="2026">2026 年</option>
+              </select>
+            </div>
+
+            {/* 城市选择 */}
+            <div className="mb-6">
+              <label className="block text-sm font-medium text-amber-700 mb-3">
+                选择城市
+              </label>
+              <select
+                value={selectedCity}
+                onChange={(e) => setSelectedCity(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-amber-200 text-amber-800 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+              >
+                <option value="佛山">佛山</option>
+                <option value="广州">广州</option>
+                <option value="深圳">深圳</option>
+                <option value="东莞">东莞</option>
+                <option value="中山">中山</option>
+                <option value="珠海">珠海</option>
+              </select>
+            </div>
 
             {/* 数据模式选择 */}
             <div className="mb-6">
